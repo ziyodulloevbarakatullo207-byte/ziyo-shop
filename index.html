@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="tg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ZIYO SHOP — дастгирӣ бо донат ва паём.">
+  <title>ZIYO SHOP | Donate</title>
+  <style>
+    :root { --gold:#d9ad52; --gold2:#f5d98d; --bg:#080808; --panel:#141414; --muted:#aaa; }
+    * { box-sizing:border-box }
+    body { margin:0; color:#f7f3e9; background:radial-gradient(ellipse at top,#292012 0,#090909 48%,#050505 100%); font-family:Arial, sans-serif; min-height:100vh; }
+    .wrap { width:min(960px,92%); margin:auto; padding:28px 0 56px; }
+    header { text-align:center; padding:12px 0 26px; }
+    .logo { width:min(220px,55vw); border-radius:22px; box-shadow:0 0 38px #d9ad5230; }
+    .brand { margin:12px 0 4px; font-size:clamp(30px,7vw,48px); letter-spacing:5px; color:var(--gold2); }
+    .tag { color:#c9b98e; letter-spacing:3px; font-size:12px; }
+    .intro { text-align:center; margin:18px auto 28px; max-width:620px; color:#ddd; line-height:1.6; }
+    .card { background:linear-gradient(145deg,#191919,#0e0e0e); border:1px solid #8f6b2e88; border-radius:20px; padding:24px; box-shadow:0 15px 45px #0009; max-width:650px; margin:0 auto; }
+    h2 { margin:0 0 18px; color:var(--gold2); text-align:center; }
+    label { display:block; margin:15px 0 7px; color:#ddd; font-size:14px; }
+    input, textarea { width:100%; padding:14px; border-radius:11px; border:1px solid #51442c; background:#090909; color:white; font:inherit; outline:none; }
+    input:focus, textarea:focus { border-color:var(--gold); }
+    textarea { min-height:100px; resize:vertical; }
+    .amounts { display:grid; grid-template-columns:repeat(5,1fr); gap:9px; }
+    .amount { padding:12px 4px; border-radius:10px; border:1px solid #6c552d; color:#f3d58c; background:#17130c; cursor:pointer; }
+    .amount.active, .amount:hover { background:var(--gold); color:#17110a; }
+    .submit { width:100%; margin-top:20px; padding:15px; border:0; border-radius:12px; background:linear-gradient(90deg,#a97825,#f0d17d); color:#17110a; font-weight:bold; font-size:16px; cursor:pointer; }
+    .note { color:var(--muted); font-size:12px; line-height:1.5; margin-top:14px; text-align:center; }
+    .feed { max-width:650px; margin:24px auto 0; }
+    .feed h3 { color:var(--gold2); }
+    .message { padding:13px 15px; border:1px solid #3e3321; border-radius:12px; margin:10px 0; background:#101010; }
+    .message small { color:var(--gold); }
+    .modal-backdrop { position:fixed; inset:0; display:none; align-items:center; justify-content:center; padding:20px; background:#000b; z-index:99; }
+    .modal-backdrop.show { display:flex; }
+    .modal-box { width:min(520px,100%); background:#242633; color:#f5f5f5; border-radius:22px; padding:24px; box-shadow:0 18px 60px #000b; line-height:1.6; }
+    .modal-box h3 { margin:0 0 14px; color:#fff; font-size:22px; }
+    .modal-box p { white-space:pre-line; }
+    .modal-box button { display:block; margin:22px 0 0 auto; border:0; border-radius:9px; padding:11px 24px; color:#17110a; background:#f0d17d; font-weight:bold; cursor:pointer; }
+    footer { text-align:center; color:#777; font-size:12px; margin-top:35px; }
+    @media(max-width:520px){ .card{padding:18px}.amounts{grid-template-columns:repeat(3,1fr)} }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <img class="logo" src="ziyo-shop-logo.png" alt="Логотипи ZIYO SHOP">
+      <div class="brand">ZIYO SHOP</div>
+      <div class="tag">DONATE • SUPPORT • THANKS</div>
+    </header>
+    <p class="intro">Ҳар як дастгирии шумо барои мо муҳим аст. Маблағро интихоб кунед ва паёми худро гузоред. Ташаккур барои дастгирӣ! 🖤</p>
+
+    <section class="card">
+      <h2>💛 Донат фиристед</h2>
+      <form id="donateForm">
+        <label>Маблағ (сомонӣ)</label>
+        <div class="amounts">
+          <button class="amount active" type="button" data-value="5">5 сомонӣ</button>
+          <button class="amount" type="button" data-value="10">10 сомонӣ</button>
+          <button class="amount" type="button" data-value="20">20 сомонӣ</button>
+          <button class="amount" type="button" data-value="50">50 сомонӣ</button>
+          <button class="amount" type="button" data-value="100">100 сомонӣ</button>
+        </div>
+        <label for="custom">Ё маблағи дигарро нависед</label>
+        <input id="custom" type="number" min="1" max="10000" placeholder="Масалан: 25">
+        <label for="name">Ном (ихтиёрӣ)</label>
+        <input id="name" maxlength="40" placeholder="Номи шумо">
+        <label for="message">Паёми шумо</label>
+        <textarea id="message" maxlength="250" placeholder="Паёми хуби худро нависед..."></textarea>
+        <button class="submit" type="submit">Давом додан</button>
+        <p class="note">Ин ҳоло намунаи намоишӣ аст. Пардохти воқеӣ то пайваст шудани провайдери расмии пардохт фаъол нест.</p>
+      </form>
+    </section>
+
+    <section class="feed">
+      <h3>Паёмҳои дастгирӣ</h3>
+      <div id="feedList"><div class="message">Ҳоло паёме нест. Аввалин шуда паём гузоред! ✨</div></div>
+    </section>
+    <footer>© 2026 ZIYO SHOP • Ҳамаи ҳуқуқҳо ҳифз шудаанд</footer>
+    <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-box">
+        <h3 id="modalTitle">Намунаи донат</h3>
+        <p id="modalText"></p>
+        <button type="button" id="modalOk">Фаҳмо</button>
+      </div>
+    </div>
+  </main>
+  <script>
+    let selected = 5;
+    const buttons = [...document.querySelectorAll('.amount')];
+    buttons.forEach(btn => btn.addEventListener('click', () => {
+      selected = Number(btn.dataset.value);
+      document.getElementById('custom').value = '';
+      buttons.forEach(b => b.classList.toggle('active', b === btn));
+    }));
+    document.getElementById('custom').addEventListener('input', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+    });
+    function showConfirm(text) {
+      const modal = document.getElementById('confirmModal');
+      document.getElementById('modalText').textContent = text;
+      modal.classList.add('show');
+    }
+    function closeConfirm() {
+      document.getElementById('confirmModal').classList.remove('show');
+    }
+    document.getElementById('modalOk').addEventListener('click', closeConfirm);
+    document.getElementById('confirmModal').addEventListener('click', e => {
+      if (e.target.id === 'confirmModal') closeConfirm();
+    });
+    document.getElementById('donateForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const custom = Number(document.getElementById('custom').value);
+      const amount = custom || selected;
+      if (!Number.isFinite(amount) || amount < 1 || amount > 10000) {
+        alert('Лутфан маблағи дурустро ворид кунед (1 то 10000 сомонӣ).');
+        return;
+      }
+      const name = document.getElementById('name').value.trim() || 'Меҳмон';
+      const msg = document.getElementById('message').value.trim() || 'Ташаккур барои дастгирӣ!';
+      alert(`Намунаи донат: ${amount} сомонӣ\nАз: ${name}\nПаём: ${msg}\n\nПардохти воқеӣ ҳоло пайваст нест.`);
+    });
+  </script>
+</body>
+</html>
